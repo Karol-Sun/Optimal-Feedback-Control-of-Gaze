@@ -113,20 +113,52 @@ Subject to:
 
 ## Getting Started
 
-```matlab
-% Clone repository
-git clone https://github.com/yourusername/optimal-gaze-control.git
+### Prerequisites
+- MATLAB R2020a or later
 
-% Run main simulation
-cd optimal-gaze-control
-mainScript
+### Installation & Running
 
-% Results will be generated for all 5 cases
+```bash
+# Clone the repository
+git clone https://github.com/Karol-Sun/Optimal-Feedback-Control-of-Gaze.git
+
+# Navigate to project directory
+cd Optimal-Feedback-Control-of-Gaze
 ```
 
-### Requirements
-- MATLAB R2020a or later
-- Control Systems Toolbox
+```matlab
+% Open MATLAB in the project directory and run:
+__mainScript
+
+% The script will automatically:
+% 1. Calculate system matrices A and B
+% 2. Simulate all 5 experimental cases
+% 3. Generate plots for each case showing:
+%    - Individual simulation runs (25th iteration)
+%    - Average states across 50 Monte Carlo runs
+%    - Motor command profiles
+```
+
+### Expected Output
+
+After running `__mainScript.m`, you will see:
+- **15 figure windows** (3 plots × 5 cases)
+- Console output showing simulation progress
+- Results matching the patterns described in the Results section
+
+### Quick Start Example
+
+To run a single case independently:
+```matlab
+% Set parameters for Case 2 (Small noise, no hold)
+C1 = [0.01 0; 0 0];
+C2 = [0 0; 0 0.01];
+hold_time = 0;
+
+% Run simulation
+simulateCase(C1, C2, hold_time);
+```
+
 <p align="center">
   <i>Demonstrating that complex biological behaviors emerge from simple optimization principles</i>
 </p>
